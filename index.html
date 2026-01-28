@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>🎂 Happy Birthday Khadeejerh! 👑</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        /* === INSTANT LOAD === */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            width: 100%; height: 100vh; overflow: hidden; 
+            background: #000; font-family: 'Playfair Display', serif;
+        }
+        
+        /* === LOADING (3 SECONDS MAX) === */
+        .loading {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(45deg, #0f0c29, #302b63);
+            display: flex; flex-direction: column; justify-content: center;
+            align-items: center; z-index: 1000;
+        }
+        .spinner {
+            width: 60px; height: 60px; border: 4px solid rgba(255,255,255,0.3);
+            border-top-color: #FFD700; border-radius: 50%;
+            animation: spin 1s linear infinite; margin-bottom: 20px;
+        }
+        .loading-text {
+            color: white; font-size: 1.2rem; letter-spacing: 3px;
+        }
+        .loading-bar {
+            width: 200px; height: 3px; background: rgba(255,255,255,0.2);
+            margin-top: 20px; border-radius: 3px; overflow: hidden;
+        }
+        .progress {
+            height: 100%; width: 0%; background: linear-gradient(90deg, #FFD700, #FF6B6B);
+            transition: width 0.3s ease;
+        }
+        
+        /* === MAIN WEBSITE === */
+        .website {
+            position: relative; width: 100%; height: 100%;
+            opacity: 0; transition: opacity 1s ease;
+        }
+        
+        /* === BACKGROUND === */
+        .bg-effect {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(255,215,0,0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255,107,107,0.1) 0%, transparent 50%);
+            z-index: 1;
+        }
+        
+        /* === PHOTOS === */
+        .scroll-area {
+            position: absolute; top: 0; left: 0; width: 100%; height: 300vh;
+        }
+        .photo-page {
+            position: absolute; width: 100%; height: 100vh;
+            display: flex; justify-content: center; align-items: center;
+            padding: 20px;
+        }
+        .photo-frame {
+            width: 90%; max-width: 400px; height: 70vh;
+            border-radius: 15px; overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+            border: 2px solid rgba(255,215,0,0.3);
+        }
+        .photo-frame img {
+            width: 100%; height: 100%; object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+        
+        /* === TEXT === */
+        .text-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none; z-index: 10;
+        }
+        .text-box {
+            position: absolute; opacity: 0;
+            color: white; text-shadow: 0 2px 10px rgba(0,0,0,0.8);
+            transition: all 0.5s ease;
+            background: rgba(0,0,0,0.5); padding: 15px 25px;
+            border-radius: 10px; backdrop-filter: blur(5px);
+        }
+        #text1 { top: 15vh; left: 10vw; font-size: 1.5rem; }
+        #text2 { bottom: 15vh; right: 10vw; font-size: 1.6rem; }
+        #text3 { 
+            top: 10vh; left: 50%; transform: translateX(-50%);
+            font-size: 2rem; font-weight: 900;
+        }
+        .crown {
+            display: block; font-size: 3rem; margin-top: 10px;
+            animation: float 2s ease-in-out infinite;
+        }
+        
+        /* === CONTROLS === */
+        .music-btn {
+            position: fixed; top: 20px; right: 20px;
+            width: 50px; height: 50px; background: rgba(0,0,0,0.7);
+            border-radius: 50%; display: flex; justify-content: center;
+            align-items: center; z-index: 20; cursor: pointer;
+            border: 2px solid rgba(255,215,0,0.5);
+        }
+        .music-icon { color: #FFD700; font-size: 1.5rem; }
+        .scroll-hint {
+            position: fixed; bottom: 30px; left: 50%;
+            transform: translateX(-50%); color: white;
+            background: rgba(0,0,0,0.5); padding: 10px 20px;
+            border-radius: 20px; font-size: 0.9rem;
+            letter-spacing: 3px; z-index: 20;
+        }
+        .progress-bar {
+            position: fixed; top: 0; left: 0; width: 100%;
+            height: 3px; background: rgba(255,255,255,0.1); z-index: 100;
+        }
+        .progress-fill { height: 100%; width: 0%; background: #FFD700; }
+        
+        /* === ANIMATIONS === */
+        @keyframes spin { to { transform: rotate(360deg); } }
+        @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+        
+        /* === MOBILE === */
+        @media (max-width: 768px) {
+            .photo-frame { height: 60vh; }
+            #text1 { top: 10vh; left: 5vw; font-size: 1.2rem; }
+            #text2 { bottom: 10vh; right: 5vw; font-size: 1.3rem; }
+            #text3 { font-size: 1.5rem; top: 8vh; }
+            .crown { font-size: 2.5rem; }
+        }
+        
+        .confetti {
+            position: fixed; width: 10px; height: 10px; opacity: 0;
+        }
+    </style>
+</head>
+<body>
+    <!-- LOADING -->
+    <div class="loading" id="loading">
+        <div class="spinner"></div>
+        <div class="loading-text">Birthday Magic Loading...</div>
+        <div class="loading-bar"><div class="progress" id="loadProgress"></div></div>
+    </div>
+    
+    <!-- WEBSITE -->
+    <div class="website" id="website">
+        <div class="bg-effect"></div>
+        
+        <div class="progress-bar"><div class="progress-fill" id="pageProgress"></div></div>
+        
+        <div class="music-btn" id="musicBtn">
+            <div class="music-icon">🎵</div>
+        </div>
+        
+        <div class="scroll-area" id="scrollArea">
+            <div class="photo-page" style="top: 0;">
+                <div class="photo-frame">
+                    <img src="https://i.ibb.co/wFgPTzHj/retouch-2026012819091613.jpg" alt="Khadeejerh">
+                </div>
+            </div>
+            <div class="photo-page" style="top: 100vh;">
+                <div class="photo-frame">
+                    <img src="https://i.ibb.co/22bhHRL/retouch-2026012818305543.jpg" alt="Khadeejerh">
+                </div>
+            </div>
+            <div class="photo-page" style="top: 200vh;">
+                <div class="photo-frame">
+                    <img src="https://i.ibb.co/LD6hfdG4/retouch-2026012818380053.jpg" alt="Khadeejerh">
+                </div>
+            </div>
+        </div>
+        
+        <div class="text-overlay">
+            <div class="text-box" id="text1">A Masterpiece in Detail.</div>
+            <div class="text-box" id="text2">Elegance & Vibe.</div>
+            <div class="text-box" id="text3">
+                Happy Birthday, Khadeejerh.
+                <span class="crown">👑</span>
+            </div>
+        </div>
+        
+        <div class="scroll-hint" id="scrollHint">SCROLL DOWN</div>
+        
+        <!-- HIDDEN AUDIO -->
+        <audio id="music" loop>
+            <source src="https://assets.mixkit.co/music/preview/mixkit-happy-birthday-to-you-443.mp3" type="audio/mpeg">
+        </audio>
+    </div>
+
+    <script>
+        // ========== FAST LOADING ==========
+        let loadPercent = 0;
+        const loadInterval = setInterval(() => {
+            loadPercent += 2;
+            document.getElementById('loadProgress').style.width = loadPercent + '%';
+            
+            if (loadPercent >= 100) {
+                clearInterval(loadInterval);
+                setTimeout(() => {
+                    document.getElementById('loading').style.opacity = '0';
+                    setTimeout(() => {
+                        document.getElementById('loading').style.display = 'none';
+                        document.getElementById('website').style.opacity = '1';
+                        initWebsite();
+                    }, 500);
+                }, 300);
+            }
+        }, 50);
+        
+        // ========== WEBSITE FUNCTIONALITY ==========
+        function initWebsite() {
+            // Music system
+            const musicBtn = document.getElementById('musicBtn');
+            const music = document.getElementById('music');
+            let isPlaying = false;
+            
+            musicBtn.addEventListener('click', () => {
+                if (isPlaying) {
+                    music.pause();
+                    musicBtn.innerHTML = '<div class="music-icon">🎵</div>';
+                } else {
+                    music.play().catch(e => {
+                        console.log("Click to play music");
+                        musicBtn.style.background = 'rgba(255,107,107,0.7)';
+                    });
+                    musicBtn.innerHTML = '<div class="music-icon">🔊</div>';
+                }
+                isPlaying = !isPlaying;
+            });
+            
+            // Scroll system
+            let scrollY = 0;
+            const scrollArea = document.getElementById('scrollArea');
+            const pageProgress = document.getElementById('pageProgress');
+            const scrollHint = document.getElementById('scrollHint');
+            
+            const text1 = document.getElementById('text1');
+            const text2 = document.getElementById('text2');
+            const text3 = document.getElementById('text3');
+            
+            window.addEventListener('wheel', (e) => {
+                const maxScroll = window.innerHeight * 2;
+                scrollY += e.deltaY * 0.7;
+                scrollY = Math.max(0, Math.min(maxScroll, scrollY));
+                
+                // Update progress
+                const progress = (scrollY / maxScroll) * 100;
+                pageProgress.style.width = progress + '%';
+                
+                // Move images
+                scrollArea.style.transform = `translateY(-${scrollY}px)`;
+                
+                // Hide hint
+                if (scrollY > 10) {
+                    scrollHint.style.opacity = Math.max(0, 0.8 - scrollY / 100);
+                }
+                
+                // Update text
+                updateText(scrollY);
+            });
+            
+            // Touch support
+            let touchStart = 0;
+            let touchScroll = 0;
+            
+            window.addEventListener('touchstart', (e) => {
+                touchStart = e.touches[0].clientY;
+                touchScroll = scrollY;
+            });
+            
+            window.addEventListener('touchmove', (e) => {
+                const touchY = e.touches[0].clientY;
+                const delta = touchStart - touchY;
+                const maxScroll = window.innerHeight * 2;
+                
+                scrollY = touchScroll + delta * 1.5;
+                scrollY = Math.max(0, Math.min(maxScroll, scrollY));
+                
+                const progress = (scrollY / maxScroll) * 100;
+                pageProgress.style.width = progress + '%';
+                scrollArea.style.transform = `translateY(-${scrollY}px)`;
+                updateText(scrollY);
+            });
+            
+            function updateText(scrollPos) {
+                const vh = window.innerHeight;
+                
+                // Text 1
+                if (scrollPos < vh * 0.8) {
+                    const opacity = 1 - (scrollPos / (vh * 0.8));
+                    text1.style.opacity = opacity;
+                } else {
+                    text1.style.opacity = '0';
+                }
+                
+                // Text 2
+                if (scrollPos > vh * 0.3 && scrollPos < vh * 1.7) {
+                    const progress = (scrollPos - vh * 0.3) / (vh * 1.4);
+                    text2.style.opacity = Math.sin(progress * Math.PI);
+                } else {
+                    text2.style.opacity = '0';
+                }
+                
+                // Text 3 + Confetti
+                if (scrollPos > vh * 1.5) {
+                    const progress = (scrollPos - vh * 1.5) / (vh * 0.5);
+                    text3.style.opacity = Math.min(1, progress * 2);
+                    
+                    if (progress > 0.8 && !window.confettiDone) {
+                        createConfetti();
+                        window.confettiDone = true;
+                    }
+                } else {
+                    text3.style.opacity = '0';
+                    window.confettiDone = false;
+                }
+            }
+            
+            // Confetti
+            function createConfetti() {
+                const colors = ['#FFD700', '#FF6B6B', '#4ECDC4'];
+                for(let i = 0; i < 25; i++) {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.left = Math.random() * 100 + 'vw';
+                    confetti.style.top = '-10px';
+                    confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.borderRadius = '50%';
+                    confetti.style.width = Math.random() * 10 + 5 + 'px';
+                    confetti.style.height = confetti.style.width;
+                    
+                    document.body.appendChild(confetti);
+                    
+                    confetti.animate([
+                        { transform: 'translateY(0) rotate(0deg)', opacity: 1 },
+                        { transform: `translateY(${window.innerHeight}px) rotate(${Math.random() * 360}deg)`, opacity: 0 }
+                    ], {
+                        duration: Math.random() * 2000 + 1000,
+                        easing: 'cubic-bezier(0.215, 0.610, 0.355, 1)'
+                    }).onfinish = () => confetti.remove();
+                }
+            }
+            
+            // Start music on first interaction
+            document.addEventListener('click', () => {
+                if (!isPlaying) {
+                    musicBtn.click();
+                }
+            }, { once: true });
+            
+            console.log('%c🎂 Happy Birthday Khadeejerh! 👑', 'color: #FFD700; font-size: 20px; font-weight: bold;');
+        }
+    </script>
+</body>
+</html>
