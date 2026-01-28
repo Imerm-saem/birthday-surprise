@@ -4,352 +4,783 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>🎂 Happy Birthday Khadeejerh! 👑</title>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <style>
-        /* === INSTANT LOAD === */
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { 
-            width: 100%; height: 100vh; overflow: hidden; 
-            background: #000; font-family: 'Playfair Display', serif;
+        /* === ULTRA-FAST LOADING === */
+        * { 
+            margin: 0; padding: 0; box-sizing: border-box; 
+            -webkit-tap-highlight-color: transparent; 
         }
         
-        /* === LOADING (3 SECONDS MAX) === */
-        .loading {
+        html, body {
+            width: 100%; height: 100%; overflow: hidden;
+            background: #000000; font-family: 'Playfair Display', serif;
+            overscroll-behavior: none; touch-action: none;
+        }
+        
+        /* === INSTANT LOADING (2 SECONDS MAX) === */
+        .loading-screen {
             position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            background: linear-gradient(45deg, #0f0c29, #302b63);
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
             display: flex; flex-direction: column; justify-content: center;
             align-items: center; z-index: 1000;
+            animation: gradientShift 3s infinite alternate;
         }
-        .spinner {
-            width: 60px; height: 60px; border: 4px solid rgba(255,255,255,0.3);
-            border-top-color: #FFD700; border-radius: 50%;
-            animation: spin 1s linear infinite; margin-bottom: 20px;
+        
+        .sparkle {
+            position: absolute; width: 100%; height: 100%;
+            background-image: 
+                radial-gradient(circle at 25% 25%, rgba(255,255,255,0.1) 1px, transparent 2px),
+                radial-gradient(circle at 75% 75%, rgba(255,255,255,0.1) 1px, transparent 2px);
+            background-size: 50px 50px;
+            animation: sparkle 2s infinite;
         }
+        
+        .loading-content {
+            text-align: center; z-index: 2;
+        }
+        
         .loading-text {
-            color: white; font-size: 1.2rem; letter-spacing: 3px;
+            color: white; font-size: 1.2rem; letter-spacing: 4px;
+            margin-bottom: 30px; text-transform: uppercase;
+            background: linear-gradient(45deg, #FFD700, #FF6B6B, #4ECDC4);
+            -webkit-background-clip: text; background-clip: text;
+            color: transparent; animation: textGlow 2s infinite alternate;
         }
+        
         .loading-bar {
-            width: 200px; height: 3px; background: rgba(255,255,255,0.2);
-            margin-top: 20px; border-radius: 3px; overflow: hidden;
-        }
-        .progress {
-            height: 100%; width: 0%; background: linear-gradient(90deg, #FFD700, #FF6B6B);
-            transition: width 0.3s ease;
+            width: 200px; height: 3px; background: rgba(255,255,255,0.1);
+            border-radius: 3px; overflow: hidden; margin: 0 auto;
         }
         
-        /* === MAIN WEBSITE === */
-        .website {
-            position: relative; width: 100%; height: 100%;
-            opacity: 0; transition: opacity 1s ease;
+        .loading-progress {
+            height: 100%; width: 0%;
+            background: linear-gradient(90deg, #FFD700, #FF6B6B);
+            border-radius: 3px; transition: width 0.3s ease;
         }
         
-        /* === BACKGROUND === */
-        .bg-effect {
+        /* === STUNNING BACKGROUND === */
+        .background-effect {
             position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            z-index: 1; opacity: 0.7;
             background: 
-                radial-gradient(circle at 20% 80%, rgba(255,215,0,0.1) 0%, transparent 50%),
-                radial-gradient(circle at 80% 20%, rgba(255,107,107,0.1) 0%, transparent 50%);
-            z-index: 1;
+                radial-gradient(circle at 20% 80%, rgba(255, 215, 0, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255, 107, 107, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(78, 205, 196, 0.1) 0%, transparent 50%);
+            animation: pulseBackground 8s infinite alternate;
         }
         
-        /* === PHOTOS === */
-        .scroll-area {
-            position: absolute; top: 0; left: 0; width: 100%; height: 300vh;
+        .particles {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none; z-index: 2;
         }
-        .photo-page {
+        
+        /* === MAIN CONTENT === */
+        .main-content {
+            position: relative; width: 100%; height: 100%;
+            opacity: 0; transition: opacity 0.8s ease;
+            z-index: 3;
+        }
+        
+        /* === PERFECT IMAGE DISPLAY === */
+        .scroll-container {
+            position: absolute; top: 0; left: 0;
+            width: 100%; height: 300vh; will-change: transform;
+        }
+        
+        .page {
             position: absolute; width: 100%; height: 100vh;
             display: flex; justify-content: center; align-items: center;
             padding: 20px;
         }
-        .photo-frame {
-            width: 90%; max-width: 400px; height: 70vh;
-            border-radius: 15px; overflow: hidden;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
-            border: 2px solid rgba(255,215,0,0.3);
-        }
-        .photo-frame img {
-            width: 100%; height: 100%; object-fit: cover;
-            transition: transform 0.3s ease;
+        
+        .image-container {
+            position: relative; width: 90%; max-width: 500px;
+            height: 80vh; border-radius: 20px;
+            overflow: hidden; box-shadow: 
+                0 25px 50px -12px rgba(0, 0, 0, 0.5),
+                0 0 60px rgba(255, 215, 0, 0.3);
+            transform-origin: center center;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
         }
         
-        /* === TEXT === */
+        .image-frame {
+            position: absolute; top: -20px; left: -20px;
+            right: -20px; bottom: -20px;
+            border: 2px solid rgba(255, 215, 0, 0.3);
+            border-radius: 25px; pointer-events: none;
+            z-index: 2;
+        }
+        
+        .image {
+            position: absolute; top: 0; left: 0;
+            width: 100%; height: 100%; object-fit: cover;
+            object-position: center; transition: all 0.4s ease;
+            filter: brightness(1.05) contrast(1.05);
+        }
+        
+        .image-glow {
+            position: absolute; top: -10px; left: -10px;
+            right: -10px; bottom: -10px;
+            background: linear-gradient(45deg, 
+                rgba(255, 215, 0, 0.2), 
+                rgba(255, 107, 107, 0.2),
+                rgba(78, 205, 196, 0.2));
+            filter: blur(20px); opacity: 0;
+            z-index: -1; transition: opacity 0.4s ease;
+        }
+        
+        .image-container.active .image-glow {
+            opacity: 0.5;
+        }
+        
+        /* === ELEGANT TEXT OVERLAY === */
         .text-overlay {
-            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            pointer-events: none; z-index: 10;
+            position: fixed; top: 0; left: 0;
+            width: 100%; height: 100%; pointer-events: none;
+            z-index: 10;
         }
-        .text-box {
+        
+        .text-group {
             position: absolute; opacity: 0;
-            color: white; text-shadow: 0 2px 10px rgba(0,0,0,0.8);
-            transition: all 0.5s ease;
-            background: rgba(0,0,0,0.5); padding: 15px 25px;
-            border-radius: 10px; backdrop-filter: blur(5px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            text-align: center;
         }
-        #text1 { top: 15vh; left: 10vw; font-size: 1.5rem; }
-        #text2 { bottom: 15vh; right: 10vw; font-size: 1.6rem; }
-        #text3 { 
+        
+        .main-text {
+            color: white; font-weight: 500; letter-spacing: 2px;
+            text-shadow: 
+                0 2px 10px rgba(0, 0, 0, 0.8),
+                0 0 30px rgba(255, 215, 0, 0.5);
+            background: linear-gradient(45deg, #FFD700, #FF6B6B, #4ECDC4);
+            -webkit-background-clip: text; background-clip: text;
+            color: transparent; display: inline-block;
+        }
+        
+        /* Text 1 - Top Left */
+        #text1 {
+            top: 15vh; left: 10vw; text-align: left;
+        }
+        #text1 .main-text { font-size: 1.4rem; }
+        
+        /* Text 2 - Bottom Right */
+        #text2 {
+            bottom: 15vh; right: 10vw; text-align: right;
+        }
+        #text2 .main-text { font-size: 1.6rem; }
+        
+        /* Text 3 - Centered at Top */
+        #text3 {
             top: 10vh; left: 50%; transform: translateX(-50%);
-            font-size: 2rem; font-weight: 900;
+            text-align: center; width: 90%;
         }
+        #text3 .main-text { 
+            font-size: 2.2rem; font-weight: 800;
+            letter-spacing: 3px;
+        }
+        
         .crown {
-            display: block; font-size: 3rem; margin-top: 10px;
-            animation: float 2s ease-in-out infinite;
+            display: block; font-size: 4rem; margin-top: 15px;
+            animation: crownFloat 3s ease-in-out infinite;
+            filter: drop-shadow(0 0 20px rgba(255, 215, 0, 0.7));
         }
         
         /* === CONTROLS === */
-        .music-btn {
-            position: fixed; top: 20px; right: 20px;
-            width: 50px; height: 50px; background: rgba(0,0,0,0.7);
-            border-radius: 50%; display: flex; justify-content: center;
-            align-items: center; z-index: 20; cursor: pointer;
-            border: 2px solid rgba(255,215,0,0.5);
+        .music-control {
+            position: fixed; top: 25px; right: 25px;
+            width: 50px; height: 50px; border-radius: 50%;
+            background: rgba(0, 0, 0, 0.6); backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 215, 0, 0.3);
+            display: flex; justify-content: center; align-items: center;
+            z-index: 20; cursor: pointer; transition: all 0.3s ease;
         }
-        .music-icon { color: #FFD700; font-size: 1.5rem; }
+        
+        .music-control:hover {
+            transform: scale(1.1); border-color: #FFD700;
+            background: rgba(0, 0, 0, 0.8);
+        }
+        
+        .music-icon {
+            color: #FFD700; font-size: 1.5rem;
+            transition: all 0.3s ease;
+        }
+        
         .scroll-hint {
             position: fixed; bottom: 30px; left: 50%;
             transform: translateX(-50%); color: white;
-            background: rgba(0,0,0,0.5); padding: 10px 20px;
-            border-radius: 20px; font-size: 0.9rem;
-            letter-spacing: 3px; z-index: 20;
+            font-size: 0.9rem; letter-spacing: 3px;
+            z-index: 20; opacity: 0.8;
+            background: rgba(0, 0, 0, 0.5);
+            padding: 12px 24px; border-radius: 25px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            animation: hintPulse 2s infinite;
+            text-transform: uppercase;
         }
-        .progress-bar {
+        
+        .progress-track {
             position: fixed; top: 0; left: 0; width: 100%;
-            height: 3px; background: rgba(255,255,255,0.1); z-index: 100;
+            height: 4px; background: rgba(255, 255, 255, 0.1);
+            z-index: 100;
         }
-        .progress-fill { height: 100%; width: 0%; background: #FFD700; }
+        
+        .progress-bar {
+            height: 100%; width: 0%;
+            background: linear-gradient(90deg, #FFD700, #FF6B6B, #4ECDC4);
+            transition: width 0.2s ease;
+        }
         
         /* === ANIMATIONS === */
-        @keyframes spin { to { transform: rotate(360deg); } }
-        @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 100% 50%; }
+        }
         
-        /* === MOBILE === */
+        @keyframes sparkle {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 0.8; }
+        }
+        
+        @keyframes textGlow {
+            0% { filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.5)); }
+            100% { filter: drop-shadow(0 0 20px rgba(255, 107, 107, 0.7)); }
+        }
+        
+        @keyframes pulseBackground {
+            0% { opacity: 0.5; transform: scale(1); }
+            100% { opacity: 0.8; transform: scale(1.1); }
+        }
+        
+        @keyframes crownFloat {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+        }
+        
+        @keyframes hintPulse {
+            0%, 100% { opacity: 0.6; transform: translateX(-50%) scale(1); }
+            50% { opacity: 1; transform: translateX(-50%) scale(1.05); }
+        }
+        
+        @keyframes particleFloat {
+            0% { transform: translateY(100vh) rotate(0deg); }
+            100% { transform: translateY(-100px) rotate(360deg); }
+        }
+        
+        /* === RESPONSIVE DESIGN === */
         @media (max-width: 768px) {
-            .photo-frame { height: 60vh; }
-            #text1 { top: 10vh; left: 5vw; font-size: 1.2rem; }
-            #text2 { bottom: 10vh; right: 5vw; font-size: 1.3rem; }
-            #text3 { font-size: 1.5rem; top: 8vh; }
+            .image-container { 
+                width: 95%; height: 70vh; 
+                box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+            }
+            
+            #text1 { top: 10vh; left: 5vw; }
+            #text2 { bottom: 10vh; right: 5vw; }
+            #text3 { top: 8vh; }
+            
+            #text1 .main-text { font-size: 1.1rem; }
+            #text2 .main-text { font-size: 1.3rem; }
+            #text3 .main-text { font-size: 1.7rem; }
+            
+            .crown { font-size: 3rem; }
+            
+            .music-control {
+                top: 20px; right: 20px;
+                width: 45px; height: 45px;
+            }
+            
+            .scroll-hint {
+                font-size: 0.8rem; padding: 10px 20px;
+                bottom: 20px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .image-container { height: 65vh; }
+            
+            #text1 .main-text { font-size: 1rem; }
+            #text2 .main-text { font-size: 1.1rem; }
+            #text3 .main-text { font-size: 1.4rem; }
+            
             .crown { font-size: 2.5rem; }
         }
         
+        /* === CONFETTI === */
         .confetti {
-            position: fixed; width: 10px; height: 10px; opacity: 0;
+            position: fixed; width: 12px; height: 12px;
+            opacity: 0; z-index: 5; pointer-events: none;
         }
     </style>
 </head>
 <body>
-    <!-- LOADING -->
-    <div class="loading" id="loading">
-        <div class="spinner"></div>
-        <div class="loading-text">Birthday Magic Loading...</div>
-        <div class="loading-bar"><div class="progress" id="loadProgress"></div></div>
+    <!-- === INSTANT LOADING (2 SECONDS) === -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="sparkle"></div>
+        <div class="loading-content">
+            <div class="loading-text">Birthday Magic Loading</div>
+            <div class="loading-bar">
+                <div class="loading-progress" id="loadingProgress"></div>
+            </div>
+        </div>
     </div>
     
-    <!-- WEBSITE -->
-    <div class="website" id="website">
-        <div class="bg-effect"></div>
+    <!-- === STUNNING BACKGROUND === -->
+    <div class="background-effect"></div>
+    <div class="particles" id="particles"></div>
+    
+    <!-- === MAIN CONTENT === -->
+    <div class="main-content" id="mainContent">
+        <!-- Progress Bar -->
+        <div class="progress-track">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
         
-        <div class="progress-bar"><div class="progress-fill" id="pageProgress"></div></div>
-        
-        <div class="music-btn" id="musicBtn">
+        <!-- Music Control -->
+        <div class="music-control" id="musicControl">
             <div class="music-icon">🎵</div>
         </div>
         
-        <div class="scroll-area" id="scrollArea">
-            <div class="photo-page" style="top: 0;">
-                <div class="photo-frame">
-                    <img src="https://i.ibb.co/wFgPTzHj/retouch-2026012819091613.jpg" alt="Khadeejerh">
+        <!-- Image Scroll -->
+        <div class="scroll-container" id="scrollContainer">
+            <!-- Page 1 -->
+            <div class="page" style="top: 0;">
+                <div class="image-container" id="imgContainer1">
+                    <div class="image-frame"></div>
+                    <div class="image-glow"></div>
+                    <img src="https://i.ibb.co/wFgPTzHj/retouch-2026012819091613.jpg" 
+                         alt="Khadeejerh" class="image" crossorigin="anonymous"
+                         onload="imageLoaded()">
                 </div>
             </div>
-            <div class="photo-page" style="top: 100vh;">
-                <div class="photo-frame">
-                    <img src="https://i.ibb.co/22bhHRL/retouch-2026012818305543.jpg" alt="Khadeejerh">
+            
+            <!-- Page 2 -->
+            <div class="page" style="top: 100vh;">
+                <div class="image-container" id="imgContainer2">
+                    <div class="image-frame"></div>
+                    <div class="image-glow"></div>
+                    <img src="https://i.ibb.co/22bhHRL/retouch-2026012818305543.jpg" 
+                         alt="Khadeejerh" class="image" crossorigin="anonymous"
+                         onload="imageLoaded()">
                 </div>
             </div>
-            <div class="photo-page" style="top: 200vh;">
-                <div class="photo-frame">
-                    <img src="https://i.ibb.co/LD6hfdG4/retouch-2026012818380053.jpg" alt="Khadeejerh">
+            
+            <!-- Page 3 -->
+            <div class="page" style="top: 200vh;">
+                <div class="image-container" id="imgContainer3">
+                    <div class="image-frame"></div>
+                    <div class="image-glow"></div>
+                    <img src="https://i.ibb.co/LD6hfdG4/retouch-2026012818380053.jpg" 
+                         alt="Khadeejerh" class="image" crossorigin="anonymous"
+                         onload="imageLoaded()">
                 </div>
             </div>
         </div>
         
+        <!-- Text Overlay -->
         <div class="text-overlay">
-            <div class="text-box" id="text1">A Masterpiece in Detail.</div>
-            <div class="text-box" id="text2">Elegance & Vibe.</div>
-            <div class="text-box" id="text3">
-                Happy Birthday, Khadeejerh.
-                <span class="crown">👑</span>
+            <div class="text-group" id="text1">
+                <div class="main-text">A Masterpiece in Detail.</div>
+            </div>
+            <div class="text-group" id="text2">
+                <div class="main-text">Elegance & Vibe.</div>
+            </div>
+            <div class="text-group" id="text3">
+                <div class="main-text">Happy Birthday, Khadeejerh.</div>
+                <div class="crown">👑</div>
             </div>
         </div>
         
-        <div class="scroll-hint" id="scrollHint">SCROLL DOWN</div>
+        <!-- Scroll Hint -->
+        <div class="scroll-hint" id="scrollHint">Scroll Down</div>
         
-        <!-- HIDDEN AUDIO -->
-        <audio id="music" loop>
+        <!-- Hidden Audio -->
+        <audio id="birthdayMusic" loop preload="auto">
             <source src="https://assets.mixkit.co/music/preview/mixkit-happy-birthday-to-you-443.mp3" type="audio/mpeg">
         </audio>
     </div>
 
     <script>
-        // ========== FAST LOADING ==========
-        let loadPercent = 0;
-        const loadInterval = setInterval(() => {
-            loadPercent += 2;
-            document.getElementById('loadProgress').style.width = loadPercent + '%';
-            
-            if (loadPercent >= 100) {
-                clearInterval(loadInterval);
-                setTimeout(() => {
-                    document.getElementById('loading').style.opacity = '0';
-                    setTimeout(() => {
-                        document.getElementById('loading').style.display = 'none';
-                        document.getElementById('website').style.opacity = '1';
-                        initWebsite();
-                    }, 500);
-                }, 300);
-            }
-        }, 50);
+        // ==================== ULTRA-FAST LOADING ====================
+        let loadedImages = 0;
+        const totalImages = 3;
+        const loadingProgress = document.getElementById('loadingProgress');
+        const loadingScreen = document.getElementById('loadingScreen');
+        const mainContent = document.getElementById('mainContent');
         
-        // ========== WEBSITE FUNCTIONALITY ==========
-        function initWebsite() {
-            // Music system
-            const musicBtn = document.getElementById('musicBtn');
-            const music = document.getElementById('music');
-            let isPlaying = false;
+        // Simulate fast loading (2 seconds max)
+        let fakeProgress = 0;
+        const fakeProgressInterval = setInterval(() => {
+            fakeProgress += 2;
+            loadingProgress.style.width = Math.min(fakeProgress, 100) + '%';
             
-            musicBtn.addEventListener('click', () => {
-                if (isPlaying) {
-                    music.pause();
-                    musicBtn.innerHTML = '<div class="music-icon">🎵</div>';
+            if (fakeProgress >= 100) {
+                clearInterval(fakeProgressInterval);
+                // Show content when images are loaded or after 2 seconds
+                if (loadedImages >= totalImages) {
+                    showMainContent();
                 } else {
-                    music.play().catch(e => {
-                        console.log("Click to play music");
-                        musicBtn.style.background = 'rgba(255,107,107,0.7)';
-                    });
-                    musicBtn.innerHTML = '<div class="music-icon">🔊</div>';
+                    setTimeout(showMainContent, 500);
                 }
-                isPlaying = !isPlaying;
+            }
+        }, 30);
+        
+        function imageLoaded() {
+            loadedImages++;
+            if (loadedImages === totalImages && fakeProgress >= 100) {
+                showMainContent();
+            }
+        }
+        
+        function showMainContent() {
+            loadingScreen.style.opacity = '0';
+            setTimeout(() => {
+                loadingScreen.style.display = 'none';
+                mainContent.style.opacity = '1';
+                initExperience();
+                createParticles();
+                startMusic();
+            }, 400);
+        }
+        
+        // ==================== BACKGROUND PARTICLES ====================
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            const colors = ['#FFD700', '#FF6B6B', '#4ECDC4', '#FFFFFF'];
+            
+            for (let i = 0; i < 30; i++) {
+                const particle = document.createElement('div');
+                particle.style.position = 'absolute';
+                particle.style.width = Math.random() * 5 + 2 + 'px';
+                particle.style.height = particle.style.width;
+                particle.style.background = colors[Math.floor(Math.random() * colors.length)];
+                particle.style.borderRadius = '50%';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = '100%';
+                particle.style.opacity = Math.random() * 0.5 + 0.3;
+                
+                particlesContainer.appendChild(particle);
+                
+                // Animate particle
+                const duration = Math.random() * 10 + 10;
+                const delay = Math.random() * 5;
+                
+                particle.animate([
+                    { transform: 'translateY(0) rotate(0deg)', opacity: particle.style.opacity },
+                    { transform: `translateY(-${window.innerHeight + 100}px) rotate(${Math.random() * 360}deg)`, opacity: 0 }
+                ], {
+                    duration: duration * 1000,
+                    delay: delay * 1000,
+                    easing: 'linear',
+                    iterations: Infinity
+                });
+            }
+        }
+        
+        // ==================== MUSIC SYSTEM ====================
+        const musicControl = document.getElementById('musicControl');
+        const birthdayMusic = document.getElementById('birthdayMusic');
+        let isMusicPlaying = false;
+        
+        function startMusic() {
+            // Try to play music automatically
+            birthdayMusic.play().then(() => {
+                isMusicPlaying = true;
+                musicControl.innerHTML = '<div class="music-icon">🎵</div>';
+            }).catch(() => {
+                // Auto-play blocked, wait for user interaction
+                musicControl.style.background = 'rgba(255, 107, 107, 0.7)';
             });
+        }
+        
+        function toggleMusic() {
+            if (isMusicPlaying) {
+                birthdayMusic.pause();
+                musicControl.innerHTML = '<div class="music-icon">🔇</div>';
+                musicControl.style.background = 'rgba(0, 0, 0, 0.6)';
+            } else {
+                birthdayMusic.play();
+                musicControl.innerHTML = '<div class="music-icon">🎵</div>';
+                musicControl.style.background = 'rgba(78, 205, 196, 0.7)';
+            }
+            isMusicPlaying = !isMusicPlaying;
+        }
+        
+        // ==================== LIQUID SCROLL EFFECT ====================
+        let scrollY = 0;
+        let scrollVelocity = 0;
+        let lastScrollY = 0;
+        let lastTime = 0;
+        let isScrolling = false;
+        
+        const scrollContainer = document.getElementById('scrollContainer');
+        const progressBar = document.getElementById('progressBar');
+        const scrollHint = document.getElementById('scrollHint');
+        
+        // Text elements
+        const text1 = document.getElementById('text1');
+        const text2 = document.getElementById('text2');
+        const text3 = document.getElementById('text3');
+        
+        // Image containers
+        const imgContainers = [
+            document.getElementById('imgContainer1'),
+            document.getElementById('imgContainer2'),
+            document.getElementById('imgContainer3')
+        ];
+        
+        function handleScroll(e) {
+            if (!isScrolling) {
+                isScrolling = true;
+                lastTime = performance.now();
+                requestAnimationFrame(updateScroll);
+            }
             
-            // Scroll system
-            let scrollY = 0;
-            const scrollArea = document.getElementById('scrollArea');
-            const pageProgress = document.getElementById('pageProgress');
-            const scrollHint = document.getElementById('scrollHint');
+            const deltaY = e.deltaY || e.detail || (-e.wheelDelta || 0);
+            const maxScroll = window.innerHeight * 2;
             
-            const text1 = document.getElementById('text1');
-            const text2 = document.getElementById('text2');
-            const text3 = document.getElementById('text3');
+            scrollY += deltaY * 0.7;
+            scrollY = Math.max(0, Math.min(maxScroll, scrollY));
             
-            window.addEventListener('wheel', (e) => {
-                const maxScroll = window.innerHeight * 2;
-                scrollY += e.deltaY * 0.7;
-                scrollY = Math.max(0, Math.min(maxScroll, scrollY));
+            // Hide hint after first scroll
+            if (scrollY > 50) {
+                scrollHint.style.opacity = Math.max(0, 0.8 - scrollY / 200);
+            }
+        }
+        
+        function updateScroll(timestamp) {
+            if (lastTime === 0) lastTime = timestamp;
+            const deltaTime = timestamp - lastTime;
+            
+            if (deltaTime > 0) {
+                scrollVelocity = Math.abs(scrollY - lastScrollY) / deltaTime * 100;
+                lastScrollY = scrollY;
+                lastTime = timestamp;
                 
                 // Update progress
-                const progress = (scrollY / maxScroll) * 100;
-                pageProgress.style.width = progress + '%';
+                const progressPercent = (scrollY / (window.innerHeight * 2)) * 100;
+                progressBar.style.width = progressPercent + '%';
                 
-                // Move images
-                scrollArea.style.transform = `translateY(-${scrollY}px)`;
+                // Move scroll container
+                scrollContainer.style.transform = `translateY(-${scrollY}px)`;
                 
-                // Hide hint
-                if (scrollY > 10) {
-                    scrollHint.style.opacity = Math.max(0, 0.8 - scrollY / 100);
-                }
+                // Apply liquid effect
+                applyLiquidEffect();
                 
-                // Update text
-                updateText(scrollY);
-            });
+                // Update text visibility
+                updateTextVisibility();
+                
+                // Check for confetti
+                checkConfetti();
+            }
             
-            // Touch support
-            let touchStart = 0;
-            let touchScroll = 0;
+            if (isScrolling) {
+                requestAnimationFrame(updateScroll);
+            }
+        }
+        
+        function applyLiquidEffect() {
+            const activeIndex = Math.floor(scrollY / window.innerHeight);
+            const pageProgress = (scrollY % window.innerHeight) / window.innerHeight;
             
-            window.addEventListener('touchstart', (e) => {
-                touchStart = e.touches[0].clientY;
-                touchScroll = scrollY;
-            });
+            // Calculate intensity based on scroll velocity
+            const intensity = Math.min(scrollVelocity * 0.002, 0.3);
             
-            window.addEventListener('touchmove', (e) => {
-                const touchY = e.touches[0].clientY;
-                const delta = touchStart - touchY;
-                const maxScroll = window.innerHeight * 2;
+            // Apply to all containers with different phases
+            imgContainers.forEach((container, index) => {
+                const distance = Math.abs(index - activeIndex);
                 
-                scrollY = touchScroll + delta * 1.5;
-                scrollY = Math.max(0, Math.min(maxScroll, scrollY));
-                
-                const progress = (scrollY / maxScroll) * 100;
-                pageProgress.style.width = progress + '%';
-                scrollArea.style.transform = `translateY(-${scrollY}px)`;
-                updateText(scrollY);
-            });
-            
-            function updateText(scrollPos) {
-                const vh = window.innerHeight;
-                
-                // Text 1
-                if (scrollPos < vh * 0.8) {
-                    const opacity = 1 - (scrollPos / (vh * 0.8));
-                    text1.style.opacity = opacity;
-                } else {
-                    text1.style.opacity = '0';
-                }
-                
-                // Text 2
-                if (scrollPos > vh * 0.3 && scrollPos < vh * 1.7) {
-                    const progress = (scrollPos - vh * 0.3) / (vh * 1.4);
-                    text2.style.opacity = Math.sin(progress * Math.PI);
-                } else {
-                    text2.style.opacity = '0';
-                }
-                
-                // Text 3 + Confetti
-                if (scrollPos > vh * 1.5) {
-                    const progress = (scrollPos - vh * 1.5) / (vh * 0.5);
-                    text3.style.opacity = Math.min(1, progress * 2);
+                if (distance === 0) {
+                    // Active container - liquid effect
+                    const scale = 1 + intensity * 0.1;
+                    const rotation = intensity * 5 * (pageProgress - 0.5);
+                    const blur = intensity * 3;
                     
-                    if (progress > 0.8 && !window.confettiDone) {
-                        createConfetti();
-                        window.confettiDone = true;
+                    container.style.transform = `
+                        scale(${scale})
+                        rotate(${rotation}deg)
+                        translateY(${Math.sin(pageProgress * Math.PI) * 20}px)
+                    `;
+                    
+                    container.querySelector('.image').style.filter = `
+                        blur(${blur}px)
+                        brightness(${1 + intensity * 0.2})
+                        contrast(${1 + intensity * 0.1})
+                    `;
+                    
+                    container.classList.add('active');
+                } else if (distance === 1) {
+                    // Adjacent container - subtle effect
+                    const direction = index > activeIndex ? 1 : -1;
+                    const offset = direction * (1 - pageProgress) * 100;
+                    
+                    container.style.transform = `translateY(${offset}px) scale(${0.95})`;
+                    container.classList.remove('active');
+                } else {
+                    // Far container - minimal
+                    container.style.transform = 'scale(0.9)';
+                    container.classList.remove('active');
+                }
+            });
+        }
+        
+        function updateTextVisibility() {
+            const vh = window.innerHeight;
+            const scrollPercent = scrollY / (vh * 2);
+            
+            // Text 1 - Fades out as we scroll down
+            if (scrollY < vh * 0.8) {
+                const opacity = 1 - (scrollY / (vh * 0.8));
+                text1.style.opacity = opacity;
+                text1.style.transform = `translateY(${-10 * (1 - opacity)}px)`;
+            } else {
+                text1.style.opacity = '0';
+            }
+            
+            // Text 2 - Peaks in middle
+            if (scrollY > vh * 0.3 && scrollY < vh * 1.7) {
+                const progress = (scrollY - vh * 0.3) / (vh * 1.4);
+                const opacity = Math.sin(progress * Math.PI);
+                text2.style.opacity = opacity;
+                text2.style.transform = `translateY(${10 * (1 - opacity)}px)`;
+            } else {
+                text2.style.opacity = '0';
+            }
+            
+            // Text 3 - Appears on last page
+            if (scrollY > vh * 1.4) {
+                const progress = (scrollY - vh * 1.4) / (vh * 0.6);
+                const opacity = Math.min(1, progress * 1.5);
+                text3.style.opacity = opacity;
+                text3.style.transform = `
+                    translateX(-50%)
+                    translateY(${-20 * (1 - opacity)}px)
+                    scale(${0.9 + opacity * 0.1})
+                `;
+            } else {
+                text3.style.opacity = '0';
+            }
+        }
+        
+        // ==================== CONFETTI SYSTEM ====================
+        let confettiLaunched = false;
+        
+        function checkConfetti() {
+            if (scrollY > window.innerHeight * 1.8 && !confettiLaunched) {
+                launchConfetti();
+                confettiLaunched = true;
+            } else if (scrollY <= window.innerHeight * 1.8) {
+                confettiLaunched = false;
+            }
+        }
+        
+        function launchConfetti() {
+            const colors = ['#FFD700', '#FF6B6B', '#4ECDC4', '#FFFFFF'];
+            
+            for (let i = 0; i < 50; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = `${Math.random() * 100}vw`;
+                confetti.style.top = '-20px';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+                confetti.style.width = `${Math.random() * 10 + 6}px`;
+                confetti.style.height = confetti.style.width;
+                
+                document.querySelector('.main-content').appendChild(confetti);
+                
+                // Animate
+                const anim = confetti.animate([
+                    { 
+                        transform: 'translateY(0) rotate(0deg) scale(1)', 
+                        opacity: 1 
+                    },
+                    { 
+                        transform: `translateY(${window.innerHeight}px) 
+                                   rotate(${Math.random() * 720}deg)
+                                   scale(0)`, 
+                        opacity: 0 
                     }
-                } else {
-                    text3.style.opacity = '0';
-                    window.confettiDone = false;
-                }
+                ], {
+                    duration: Math.random() * 2000 + 1500,
+                    easing: 'cubic-bezier(0.215, 0.610, 0.355, 1)',
+                    delay: Math.random() * 500
+                });
+                
+                anim.onfinish = () => confetti.remove();
+            }
+        }
+        
+        // ==================== TOUCH SUPPORT ====================
+        let touchStartY = 0;
+        let touchStartScroll = 0;
+        
+        function handleTouchStart(e) {
+            touchStartY = e.touches[0].clientY;
+            touchStartScroll = scrollY;
+            e.preventDefault();
+        }
+        
+        function handleTouchMove(e) {
+            if (!touchStartY) return;
+            
+            const touchY = e.touches[0].clientY;
+            const deltaY = touchStartY - touchY;
+            const maxScroll = window.innerHeight * 2;
+            
+            scrollY = touchStartScroll + deltaY * 1.5;
+            scrollY = Math.max(0, Math.min(maxScroll, scrollY));
+            
+            if (!isScrolling) {
+                isScrolling = true;
+                lastTime = performance.now();
+                requestAnimationFrame(updateScroll);
             }
             
-            // Confetti
-            function createConfetti() {
-                const colors = ['#FFD700', '#FF6B6B', '#4ECDC4'];
-                for(let i = 0; i < 25; i++) {
-                    const confetti = document.createElement('div');
-                    confetti.className = 'confetti';
-                    confetti.style.left = Math.random() * 100 + 'vw';
-                    confetti.style.top = '-10px';
-                    confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
-                    confetti.style.borderRadius = '50%';
-                    confetti.style.width = Math.random() * 10 + 5 + 'px';
-                    confetti.style.height = confetti.style.width;
-                    
-                    document.body.appendChild(confetti);
-                    
-                    confetti.animate([
-                        { transform: 'translateY(0) rotate(0deg)', opacity: 1 },
-                        { transform: `translateY(${window.innerHeight}px) rotate(${Math.random() * 360}deg)`, opacity: 0 }
-                    ], {
-                        duration: Math.random() * 2000 + 1000,
-                        easing: 'cubic-bezier(0.215, 0.610, 0.355, 1)'
-                    }).onfinish = () => confetti.remove();
-                }
-            }
+            e.preventDefault();
+        }
+        
+        function handleTouchEnd() {
+            touchStartY = 0;
+        }
+        
+        // ==================== INITIALIZE EVERYTHING ====================
+        function initExperience() {
+            // Event listeners
+            window.addEventListener('wheel', handleScroll, { passive: false });
+            window.addEventListener('touchstart', handleTouchStart, { passive: false });
+            window.addEventListener('touchmove', handleTouchMove, { passive: false });
+            window.addEventListener('touchend', handleTouchEnd);
             
-            // Start music on first interaction
-            document.addEventListener('click', () => {
-                if (!isPlaying) {
-                    musicBtn.click();
-                }
-            }, { once: true });
+            // Music control
+            musicControl.addEventListener('click', toggleMusic);
+            musicControl.addEventListener('touchstart', (e) => {
+                e.preventDefault();
+                toggleMusic();
+            });
             
-            console.log('%c🎂 Happy Birthday Khadeejerh! 👑', 'color: #FFD700; font-size: 20px; font-weight: bold;');
+            // Auto-start music on first interaction
+            const startMusicOnInteraction = () => {
+                if (!isMusicPlaying) {
+                    toggleMusic();
+                }
+                document.removeEventListener('click', startMusicOnInteraction);
+                document.removeEventListener('touchstart', startMusicOnInteraction);
+            };
+            
+            document.addEventListener('click', startMusicOnInteraction);
+            document.addEventListener('touchstart', startMusicOnInteraction);
+            
+            // Handle resize
+            window.addEventListener('resize', () => {
+                scrollY = Math.min(scrollY, window.innerHeight * 2);
+                requestAnimationFrame(updateScroll);
+            });
+            
+            // Console birthday message
+            console.log('%c✨🎂 HAPPY BIRTHDAY KHADEEJERH! 👑✨', 
+                'color: #FFD700; font-size: 24px; font-weight: bold; ' +
+                'text-shadow: 2px 2px 0 #FF6B6B, 4px 4px 0 #4ECDC4;');
+            console.log('%cMay your day be as beautiful as you are! 💖', 
+                'color: #4ECDC4; font-size: 16px;');
         }
     </script>
 </body>
